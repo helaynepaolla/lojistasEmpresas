@@ -2,6 +2,8 @@ package com.autoatendimento.empresa.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "empresas")
@@ -22,6 +24,12 @@ public class Empresa {
 
     @Embedded
     private EnderecoComercial endereco;
+    
+ // NOVO: Guarda a lista de IDs das Atividades/Categorias autorizadas para este CNPJ
+    @ElementCollection
+    @CollectionTable(name = "empresas_atividades", joinColumns = @JoinColumn(name = "empresa_id"))
+    @Column(name = "categoria_id")
+    private Set<Long> atividadesIds = new HashSet<>();
 
     @Column(nullable = false)
     private LocalDateTime dataCadastro = LocalDateTime.now();
@@ -39,4 +47,12 @@ public class Empresa {
     public void setEndereco(EnderecoComercial endereco) { this.endereco = endereco; }
     public LocalDateTime getDataCadastro() { return dataCadastro; }
     public void setDataCadastro(LocalDateTime dataCadastro) { this.dataCadastro = dataCadastro; }
+	public Set<Long> getAtividadesIds() {
+		return atividadesIds;
+	}
+	public void setAtividadesIds(Set<Long> atividadesIds) {
+		this.atividadesIds = atividadesIds;
+	}
+
+
 }

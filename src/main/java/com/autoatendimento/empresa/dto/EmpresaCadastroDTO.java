@@ -3,7 +3,10 @@ package com.autoatendimento.empresa.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public class EmpresaCadastroDTO {
-
+	
+	// NOVO: Lista de IDs das atividades selecionadas no checkbox do Frontend
+    private java.util.Set<Long> atividadesIds;	
+ 
     // --- DADOS DA EMPRESA (Obrigatórios em ambos os cenários) ---
     @NotBlank(message = "CNPJ é obrigatório") 
     private String cnpj;
@@ -60,4 +63,10 @@ public class EmpresaCadastroDTO {
     public void setAdministradorLogin(String administradorLogin) { this.administradorLogin = administradorLogin; }
     public String getAdministradorSenha() { return administradorSenha; }
     public void setAdministradorSenha(String administradorSenha) { this.administradorSenha = administradorSenha; }
+    
+    // Getter e Setter para este campo:
+    public java.util.Set<Long> getAtividadesIds() { return atividadesIds; }
+    public void setAtividadesIds(java.util.Set<Long> atividadesIds) { this.atividadesIds = atividadesIds; }
+    
+
 }

@@ -43,7 +43,8 @@ public class EmpresaService {
         if (idUsuarioAdmin == null) {
             idUsuarioAdmin = criarUsuarioGlobalObterId(dto);
         }
-
+        
+     
         Empresa empresa = new Empresa();
         empresa.setCnpj(cnpjLimpo);
         empresa.setNomeFantasia(dto.getNomeFantasia());
@@ -58,6 +59,11 @@ public class EmpresaService {
         end.setCidade(dto.getCidade());
         end.setUf(dto.getUf());
         empresa.setEndereco(end);
+        
+        if (dto.getAtividadesIds() != null) {
+            empresa.setAtividadesIds(dto.getAtividadesIds());
+        }
+
 
         Empresa empresaSalva = repository.save(empresa);
 
@@ -108,4 +114,12 @@ public class EmpresaService {
                     "Empresa criada, mas falhou ao gerar vínculo de acesso: " + e.getMessage());
         }
     }
+    
+    public java.util.Set<Long> buscarAtividadesPorEmpresa(Long empresaId) {
+        Empresa empresa = repository.findById(empresaId)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Empresa não encontrada com o ID informado."));
+        return empresa.getAtividadesIds();
+    }
+
 }
